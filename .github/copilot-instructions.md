@@ -23,6 +23,11 @@
 - Template filenames are generic (`entity.ts.ejs`, not `user.ts.ejs`). The generated output filenames are dynamic based on `entityContext`.
 - When forEach loops emit delimited items (especially in JSON), use index-guarded commas: `<%= i < arr.length - 1 ? ',' : '' %>`.
 
+## Generated dependencies
+- `lib/src/utils/dependencies.js` is the single source of truth for the versions of the generated projects. Every package needs an explicit range.
+- Packages with install scripts must be allowed or denied in `PNPM_BUILDS` (same file), otherwise `pnpm install` fails.
+- `type-graphql` only supports `graphql` 16, which holds back `@apollo/server`, `@as-integrations/express5` and `graphql-scalars`.
+
 ## Configurable entity (`--entity` / `-E`)
 - The `--entity` flag (default `'User'`) lets users scaffold around any model name.
 - `lib/src/utils/entity.js` exports `buildEntityContext(raw)` which returns:
