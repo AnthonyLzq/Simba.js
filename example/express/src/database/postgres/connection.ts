@@ -1,5 +1,7 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
 import { type Debugger } from 'debug'
+
+import { PrismaClient } from './generated/client'
 
 let dbConnected = false
 
@@ -17,7 +19,9 @@ const dbConnection = (
   return {
     connect: async () => {
       if (!global.__client__) {
-        global.__client__ = new PrismaClient()
+        const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+
+        global.__client__ = new PrismaClient({ adapter })
         await global.__client__.$connect()
         dbConnected = true
         d?.('PostgreSQL connection established.')

@@ -18,3 +18,7 @@ test
 
 # optionally you may want to ignore the .env file, but that depends on your own implementation
 .env
+
+# installed and generated inside of the image
+node_modules
+src/database/*/generated

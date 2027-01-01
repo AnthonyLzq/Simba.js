@@ -1,0 +1,9 @@
+# Packages allowed (true) or denied (false) to run their install scripts
+allowBuilds:
+  '@apollo/protobufjs': false
+  '@prisma/client': true
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  'better-sqlite3': true
+  'esbuild': true
+  'prisma': true

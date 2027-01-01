@@ -6,16 +6,16 @@ class User {
   @Field(() => ID)
   id!: number
 
-  @Field()
+  @Field(() => String)
   lastName!: string
 
-  @Field()
+  @Field(() => String)
   name!: string
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   createdAt?: string
 
-  @Field({ nullable: true })
+  @Field(() => String, { nullable: true })
   updatedAt?: string
 }
 
