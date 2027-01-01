@@ -191,10 +191,10 @@ Also, if you are interested in the folder structure of each case, please take a 
 
 ### Some considerations
 
-- **Prisma v6**: Generated projects use Prisma v6 (pinned). Prisma v7 is **not** used because it does not support MongoDB. When Prisma v7 adds MongoDB support, Simba.js will be updated accordingly.
+- **Prisma**: projects with a relational database use Prisma v7 with its driver adapter, and the client is generated in `src/database/<database>/generated` every time the packages are installed. Projects with MongoDB stay in Prisma v6, because v7 does not support MongoDB. Take into account that Prisma v6 stopped receiving updates in November 2026.
 - You are able to run a server that has one main route, `home` (`/`), your entity route (e.g. `api/user` or `api/user/:id` for the default `User` entity) and `docs` (`api/docs`), in case you are not using GraphQL. The route name is derived from the entity name you provide.
 - In case you are using GraphQL, there are 3 mutations (`store`, `update`, and `deleteById`) and 1 query available (`getById`), you can find them in the playground under the route `/graphql`.
-- To connect your server with your database, you need to provide your database url in the `.env`, except if you choose `sqlite`. By default, Simba will try to connect to a local database. The content of the `.env` file is:
+- To connect your server with your database, you need to provide your database url in the `.env`. If you choose `sqlite` a local file is used. By default, Simba will try to connect to a local database. The content of the `.env` file is:
 
   ```bash
   DATABASE_URL = mongodb://mongo:mongo@mongo:27017/${projectName} # in case you choose mongo
@@ -204,6 +204,8 @@ Also, if you are interested in the folder structure of each case, please take a 
   DATABASE_URL = mysql://mariadb:mariadb@mariadb:3306/${projectName} # in case you choose mariadb
   # or
   DATABASE_URL = sqlserver://sqlserver:1433;database=${projectName};user=sa;password=sqlServer;trustServerCertificate=true # in case you choose sqlServer
+  # or
+  DATABASE_URL = file:./dev.db # in case you choose sqlite
   # or
   DATABASE_URL = postgres://postgres:postgres@postgres:5432/${projectName} # in case you choose postgres
   ```
@@ -279,6 +281,7 @@ Here is the list of the packages that are being installed, as `dependencies`:
 
 - [`@prisma/client`](https://www.npmjs.com/package/@prisma/client)
 - [`debug`](https://www.npmjs.com/package/debug)
+- [`dotenv`](https://www.npmjs.com/package/dotenv)
 - [`http-errors`](https://www.npmjs.com/package/http-errors)
 - [`zod`](https://www.npmjs.com/package/zod)
 
@@ -289,7 +292,6 @@ As `devDependencies`:
 - [`@types/http-errors`](https://www.npmjs.com/package/@types/http-errors)
 - [`@types/node`](https://www.npmjs.com/package/@types/node)
 - [`axios`](https://www.npmjs.com/package/axios)
-- [`dotenv`](https://www.npmjs.com/package/dotenv)
 - [`nodemon`](https://www.npmjs.com/package/nodemon)
 - [`prisma`](https://www.npmjs.com/package/prisma)
 - [`commit-and-tag-version`](https://www.npmjs.com/package/commit-and-tag-version)
@@ -346,36 +348,16 @@ As `dependencies`:
 
 ### Database drivers
 
-#### PostgreSQL case
-
 As `dependencies`:
 
-- [`pg`](https://www.npmjs.com/package/pg)
-- [`pg-hstore`](https://www.npmjs.com/package/pg-hstore)
-
-#### MySql case
-
-As `dependencies`:
-
-- [`mysql2`](https://www.npmjs.com/package/mysql2)
-
-#### MariaDB case
-
-As `dependencies`:
-
-- [`mariadb`](https://www.npmjs.com/package/mariadb)
-
-#### Sqlite case
-
-As `dependencies`:
-
-- [`sqlite3`](https://www.npmjs.com/package/sqlite3)
-
-#### SQLServer case
-
-As `dependencies`:
-
-- [`tedious`](https://www.npmjs.com/package/tedious)
+| Database | Package |
+|---|---|
+| MongoDB | [`mongodb`](https://www.npmjs.com/package/mongodb) |
+| PostgreSQL | [`@prisma/adapter-pg`](https://www.npmjs.com/package/@prisma/adapter-pg) |
+| MySQL | [`@prisma/adapter-mariadb`](https://www.npmjs.com/package/@prisma/adapter-mariadb) |
+| MariaDB | [`@prisma/adapter-mariadb`](https://www.npmjs.com/package/@prisma/adapter-mariadb) |
+| Sqlite | [`@prisma/adapter-better-sqlite3`](https://www.npmjs.com/package/@prisma/adapter-better-sqlite3) |
+| Microsoft SQL Server | [`@prisma/adapter-mssql`](https://www.npmjs.com/package/@prisma/adapter-mssql) |
 
 Feel free to contribute to this project. Every contribution will be appreciated.
 

@@ -2,7 +2,7 @@
 
 ## What this repo is
 - Simba.js is a Node.js CLI that scaffolds TypeScript backend projects (`bin/index.js` → `lib/index.js` → `lib/src/index.js`).
-- The generator writes files, installs deps, runs `prisma generate`, and initializes git for the target project folder.
+- The generator writes files, installs deps (which runs `prisma generate`), and initializes git for the target project folder.
 - Generated source files are rendered from **EJS templates** in `lib/templates/` via `lib/src/utils/renderTemplate.js`. No inline template strings remain in generator modules.
 
 ## Core architecture you must preserve
@@ -26,6 +26,7 @@
 ## Generated dependencies
 - `lib/src/utils/dependencies.js` is the single source of truth for the versions of the generated projects. Every package needs an explicit range.
 - Packages with install scripts must be allowed or denied in `PNPM_BUILDS` (same file), otherwise `pnpm install` fails.
+- Relational databases use Prisma 7 with a driver adapter (`dbAdapter` in `lib/src/functions/api/database.js`). MongoDB stays in Prisma 6, which is the last major that supports it.
 - `type-graphql` only supports `graphql` 16, which holds back `@apollo/server`, `@as-integrations/express5` and `graphql-scalars`.
 
 ## Configurable entity (`--entity` / `-E`)
