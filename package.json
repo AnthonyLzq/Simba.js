@@ -70,6 +70,7 @@
     "test:hono:mongo:ci": "if [ -d \"example/hono-mongo/node_modules\" ]; then npm run test:ci --prefix example/hono-mongo; else echo 'Can not run the test for hono-mongo api because the dependencies are not installed'; fi",
     "test:hono:graphql:ci": "if [ -d \"example/hono-graphql/node_modules\" ]; then npm run test:ci --prefix example/hono-graphql; else echo 'Can not run the test for hono-graphql api because the dependencies are not installed'; fi",
     "test:hono:mongo:graphql:ci": "if [ -d \"example/hono-mongo-graphql/node_modules\" ]; then npm run test:ci --prefix example/hono-mongo-graphql; else echo 'Can not run the test for hono-mongo-graphql api because the dependencies are not installed'; fi",
+    "lock:versions": "npm i --package-lock-only --prefix lib/src/versions && npm i --package-lock-only --prefix lib/src/versions/mongo",
     "audit:examples": "node ./scripts/audit.js",
     "list:directory:tree:examples": "node ./scripts/listExamples.js",
     "rm": "if [ -d \"example\" ]; then rm -rf example; fi",
@@ -148,7 +149,8 @@
   "homepage": "https://github.com/AnthonyLzq/simba.js#readme",
   "files": [
     "lib",
-    "bin"
+    "bin",
+    "!lib/src/versions/**/package-lock.json"
   ],
   "commit-and-tag-version": {
     "skip": {

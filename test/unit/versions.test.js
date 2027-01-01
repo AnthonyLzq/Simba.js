@@ -59,6 +59,20 @@ describe('versions of the generated projects', () => {
     expect(new Set(ranges).size).toBe(1)
   })
 
+  // Dependabot can only group the updates when it knows the current versions
+  it.each(Object.entries(MANIFESTS))(
+    'has an updated lockfile: %s',
+    (_, manifest) => {
+      const { dependencies, devDependencies } = require(manifest)
+      const { packages } = require(join(dirname(manifest), 'package-lock.json'))
+
+      expect(packages['']).toMatchObject({
+        dependencies,
+        ...(devDependencies ? { devDependencies } : {})
+      })
+    }
+  )
+
   it.each(Object.entries(MANIFESTS))(
     'is watched by Dependabot: %s',
     (_, manifest) => {

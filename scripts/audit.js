@@ -5,7 +5,9 @@ const { join } = require('node:path')
 const { EXAMPLES } = require('./listExamples')
 
 const SEVERITIES = ['critical', 'high', 'moderate', 'low', 'info']
-const BLOCKING = new Set(['critical', 'high'])
+const NOT_BLOCKING = new Set(['moderate', 'low', 'info'])
+// The generated projects start with tsx, although it is a devDependency
+const RUNTIME_PATH = /^\.>tsx(>|$)/
 
 /**
  * Advisories without a compatible fix that do not affect the generated code.
@@ -59,12 +61,15 @@ const mergeReports = reports => {
   const merged = new Map()
 
   for (const { example, all, production } of reports) {
-    const inProduction = new Set(production.map(a => a.github_advisory_id))
+    const inProduction = new Set(
+      production.map(a => a.github_advisory_id ?? a.url)
+    )
 
     for (const advisory of all) {
-      const id = advisory.github_advisory_id
+      const id = advisory.github_advisory_id ?? advisory.url
       const entry = merged.get(id) ?? {
         id,
+        url: advisory.url,
         package: advisory.module_name,
         severity: advisory.severity,
         title: advisory.title,
@@ -74,7 +79,11 @@ const mergeReports = reports => {
         examples: []
       }
 
-      entry.production ||= inProduction.has(id)
+      entry.production ||=
+        inProduction.has(id) ||
+        advisory.findings.some(({ paths }) =>
+          paths.some(path => RUNTIME_PATH.test(path))
+        )
       entry.examples.push(example)
       entry.installed = [
         ...new Set([
@@ -102,16 +111,18 @@ const review = (advisories, accepted) => {
   return {
     blocking: advisories.filter(
       ({ id, production, severity }) =>
-        production && BLOCKING.has(severity) && !accepted[id]
+        production && !NOT_BLOCKING.has(severity) && !accepted[id]
     ),
     solved: Object.keys(accepted).filter(id => !ids.has(id))
   }
 }
 
 const main = () => {
-  const examples = readdirSync(EXAMPLES).filter(example =>
+  const isInstalled = example =>
     existsSync(join(EXAMPLES, example, 'node_modules'))
-  )
+  const all = readdirSync(EXAMPLES)
+  const examples = all.filter(isInstalled)
+  const skipped = all.filter(example => !isInstalled(example))
 
   if (!examples.length)
     throw new Error('There are no installed examples, run a build script first')
@@ -125,7 +136,8 @@ const main = () => {
   )
   const { blocking, solved } = review(advisories, ACCEPTED)
 
-  console.log(`Audited: ${examples.join(', ')}\n`)
+  console.log(`Audited: ${examples.join(', ')}`)
+  console.log(`Not installed, skipped: ${skipped.join(', ') || 'none'}\n`)
 
   for (const advisory of advisories) {
     const scope = advisory.production ? 'production' : 'development'
@@ -134,7 +146,7 @@ const main = () => {
       `${blocking.includes(advisory) ? 'BLOCKING ' : ''}${advisory.severity} (${scope}) ${advisory.package} ${advisory.installed.join(', ')}, fixed in ${advisory.patched}`
     )
     console.log(`  ${advisory.title}`)
-    console.log(`  https://github.com/advisories/${advisory.id}`)
+    console.log(`  ${advisory.url}`)
     console.log(`  Examples: ${advisory.examples.join(', ')}`)
     if (ACCEPTED[advisory.id])
       console.log(`  Accepted: ${ACCEPTED[advisory.id]}`)
@@ -156,6 +168,7 @@ module.exports = { ACCEPTED, mergeReports, parseReport, review }
 /**
  * @typedef {Object} Advisory
  * @property {String} id
+ * @property {String} url
  * @property {String} package
  * @property {String} severity
  * @property {String} title

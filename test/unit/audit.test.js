@@ -53,12 +53,37 @@ describe('mergeReports', () => {
       })
     ])
   })
+
+  it('takes tsx as a production dependency, the projects start with it', () => {
+    const fromPath = (id, path) =>
+      advisory(id, 'high', { findings: [{ version: '1.0.0', paths: [path] }] })
+    const all = [
+      fromPath('A', '.>tsx>esbuild'),
+      fromPath('B', '.>vite>esbuild'),
+      fromPath('C', '.>tsx-other')
+    ]
+    const merged = mergeReports([{ example: 'hono', all, production: [] }])
+
+    expect(
+      merged.filter(({ production }) => production).map(({ id }) => id)
+    ).toEqual(['A'])
+  })
+
+  it('does not merge advisories without an id', () => {
+    const all = [
+      advisory(undefined, 'low', { url: 'https://example.com/1' }),
+      advisory(undefined, 'critical', { url: 'https://example.com/2' })
+    ]
+    const merged = mergeReports([{ example: 'hono', all, production: all }])
+
+    expect(review(merged, {}).blocking).toHaveLength(1)
+  })
 })
 
 describe('review', () => {
   const found = (id, severity, production) => ({ id, severity, production })
 
-  it.each(['high', 'critical'])(
+  it.each(['high', 'critical', 'unknown'])(
     'blocks %s advisories of production dependencies',
     severity => {
       const advisories = [found('A', severity, true)]

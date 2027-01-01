@@ -26,6 +26,7 @@
 ## Generated dependencies
 - `lib/src/versions/package.json` is the single source of truth for the versions of the generated projects, and `lib/src/versions/mongo/package.json` overrides the ones that differ with MongoDB. Every package needs an explicit range.
 - `lib/src/utils/dependencies.js` decides which packages each stack installs. A new package goes in both places.
+- After editing a manifest run `npm run lock:versions`. The lockfiles are not published, Dependabot needs them to group its updates.
 - Dependabot updates both manifests (`.github/dependabot.yml`). The majors that can not be updated yet are ignored there, with the reason.
 - `npm run audit:examples` audits the installed examples, including indirect dependencies. It runs every week in CI, and fails with high or critical advisories in production dependencies that are not in `ACCEPTED` (`scripts/audit.js`).
 - Packages with install scripts must be allowed or denied in `PNPM_BUILDS` (`lib/src/utils/dependencies.js`), otherwise `pnpm install` fails.
