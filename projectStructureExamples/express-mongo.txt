@@ -6,7 +6,6 @@
 │   └── schema.prisma
 ├── src
 │   ├── @types
-│   │   ├── models
 │   │   └── index.d.ts
 │   ├── database
 │   │   ├── mongo

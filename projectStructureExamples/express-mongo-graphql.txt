@@ -8,7 +8,6 @@
 │   ├── @types
 │   │   ├── graphQL
 │   │   │   └── context.d.ts
-│   │   ├── models
 │   │   └── index.d.ts
 │   ├── database
 │   │   ├── mongo
