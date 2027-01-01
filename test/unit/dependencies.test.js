@@ -3,9 +3,7 @@ const { existsSync } = require('node:fs')
 const { join } = require('node:path')
 const { tmpdir } = require('node:os')
 
-const {
-  buildDependencies
-} = require('../../lib/src/utils/dependencies')
+const { buildDependencies } = require('../../lib/src/utils/dependencies')
 const packageJson = require('../../lib/src/functions/packageJson')
 const pnpmWorkspace = require('../../lib/src/functions/pnpmWorkspace')
 
@@ -113,7 +111,9 @@ describe('generated dependency files', () => {
       ...expected
     })
 
-    const content = JSON.parse(await readFile(join(dir, 'package.json'), 'utf8'))
+    const content = JSON.parse(
+      await readFile(join(dir, 'package.json'), 'utf8')
+    )
 
     expect(content.dependencies).toEqual(expected.dependencies)
     expect(content.devDependencies).toEqual(expected.devDependencies)
@@ -129,9 +129,12 @@ describe('generated dependency files', () => {
     expect(content).toContain("'@prisma/client': true")
   })
 
-  it.each(['npm', 'yarn'])('does not write pnpm settings for %s', async managerName => {
-    await pnpmWorkspace({ projectName: dir, managerName })
+  it.each(['npm', 'yarn'])(
+    'does not write pnpm settings for %s',
+    async managerName => {
+      await pnpmWorkspace({ projectName: dir, managerName })
 
-    expect(existsSync(join(dir, 'pnpm-workspace.yaml'))).toBe(false)
-  })
+      expect(existsSync(join(dir, 'pnpm-workspace.yaml'))).toBe(false)
+    }
+  )
 })

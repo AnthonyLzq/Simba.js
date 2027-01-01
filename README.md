@@ -62,21 +62,23 @@ Usage:
 by one.
 
 Options:
-  -N, --projectName              Project name.
-  -D, --projectDescription       Project description.
-  -a, --author                   Author of the project.
-  -e, --email                    Email of the author.
+  -N, --projectName              Project name.                          [string]
+  -D, --projectDescription       Project description.                   [string]
+  -a, --author                   Author of the project.                 [string]
+  -e, --email                    Email of the author.                   [string]
   -l, --license                  Type of license for the project, it can be one
                                  of: MIT, Apache 2.0, MPL 2.0, LGPL 3.0, GPL 3.0
                                  and AGPL 3.0, in lowercase without its version.
-                                                         [default: "unlicensed"]
-  -v, --version                  Project initial version.     [default: "0.1.0"]
-  -y, --licenseYear              Year when the license starts. [default: "2026"]
+                                                [string] [default: "unlicensed"]
+  -v, --version                  Project initial version.
+                                                     [string] [default: "0.1.0"]
+  -y, --licenseYear              Year when the license starts.
+                                                      [string] [default: "2027"]
   -m, --manager                  Which package manager you want to use,
                                  available package managers are: npm, yarn and
-                                 pnpm.                         [default: "pnpm"]
+                                 pnpm.                [string] [default: "pnpm"]
   -f, --mainFile                 Main file of the project.
-                                                       [default: "src/index.ts"]
+                                              [string] [default: "src/index.ts"]
   -q, --questions                Whether or not you want to be asked to answer
                                  the questions related to the project one by
                                  one.                 [boolean] [default: false]
@@ -87,16 +89,16 @@ Options:
   -g, --graphql                  Whether or not you want to use GraphQL for your
                                  project.             [boolean] [default: false]
       --ghat, --gh-action-tests  Whether or not you want to have a GitHub Action
-                                 with a CI for your tests and linting. If this
-                                 option is set to true, the tests flag must be
-                                 set to true.                   [default: false]
+                                 with a CI for your tests and linting.
+                                                      [boolean] [default: false]
   -E, --entity                   Name of the main entity/model to generate
-                                 (PascalCase). Default: User.  [default: "User"]
+                                 (PascalCase). Default: User.
+                                                      [string] [default: "User"]
   -d, --database                 Which database you want to use, available
                                  databases are: MongoDB (mongo), PostgreSQL
                                  (postgres), MySQL (mysql), MariaDB (mariadb),
                                  Sqlite (sqlite) and Microsoft SQL Server
-                                 (sqlServer).                 [default: "mongo"]
+                                 (sqlServer).        [string] [default: "mongo"]
   -h, --help                     Show help                             [boolean]
 
 Examples:
@@ -196,6 +198,12 @@ Also, if you are interested in the folder structure of each case, please take a 
 
   ```bash
   DATABASE_URL = mongodb://mongo:mongo@mongo:27017/${projectName} # in case you choose mongo
+  # or
+  DATABASE_URL = mysql://mysql:mysql@mysql:3306/${projectName} # in case you choose mysql
+  # or
+  DATABASE_URL = mysql://mariadb:mariadb@mariadb:3306/${projectName} # in case you choose mariadb
+  # or
+  DATABASE_URL = sqlserver://sqlserver:1433;database=${projectName};user=sa;password=sqlServer;trustServerCertificate=true # in case you choose sqlServer
   # or
   DATABASE_URL = postgres://postgres:postgres@postgres:5432/${projectName} # in case you choose postgres
   ```
