@@ -263,6 +263,8 @@ Please check the [`changelog.md`](https://github.com/AnthonyLzq/simba.js/blob/ma
 
 ## <a name="notes"></a>Notes
 
+The generated `package.json` uses fixed version ranges, so a new major release of a library can not break your project. They are declared in [`lib/src/utils/dependencies.js`](./lib/src/utils/dependencies.js). If you use `pnpm`, a `pnpm-workspace.yaml` is generated too, with the packages that are allowed to run their install scripts.
+
 Here is the list of the packages that are being installed, as `dependencies`:
 
 - [`@prisma/client`](https://www.npmjs.com/package/@prisma/client)
@@ -283,6 +285,7 @@ As `devDependencies`:
 - [`commit-and-tag-version`](https://www.npmjs.com/package/commit-and-tag-version)
 - [`tsx`](https://www.npmjs.com/package/tsx)
 - [`typescript`](https://www.npmjs.com/package/typescript)
+- [`vite`](https://www.npmjs.com/package/vite)
 - [`vite-tsconfig-paths`](https://www.npmjs.com/package/vite-tsconfig-paths)
 - [`vitest`](https://www.npmjs.com/package/vitest)
 
