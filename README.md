@@ -14,6 +14,8 @@ Set up a modern backend app by running one command. This project has the goal to
 
 ## Installation
 
+Node.js 22.12 or newer is required.
+
 This package is meant to be installed globally in your computer by using:
 
 ```bash
