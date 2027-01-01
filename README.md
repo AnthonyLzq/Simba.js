@@ -275,7 +275,7 @@ Please check the [`changelog.md`](https://github.com/AnthonyLzq/simba.js/blob/ma
 
 ## <a name="notes"></a>Notes
 
-The generated `package.json` uses fixed version ranges, so a new major release of a library can not break your project. They are declared in [`lib/src/utils/dependencies.js`](./lib/src/utils/dependencies.js). If you use `pnpm`, a `pnpm-workspace.yaml` is generated too, with the packages that are allowed to run their install scripts.
+The generated `package.json` uses fixed version ranges, so a new major release of a library can not break your project. They are declared in [`lib/src/versions/package.json`](./lib/src/versions/package.json), and the ones that only apply to MongoDB in [`lib/src/versions/mongo/package.json`](./lib/src/versions/mongo/package.json). If you use `pnpm`, a `pnpm-workspace.yaml` is generated too, with the packages that are allowed to run their install scripts.
 
 Here is the list of the packages that are being installed, as `dependencies`:
 
