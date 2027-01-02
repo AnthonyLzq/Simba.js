@@ -37,9 +37,12 @@ describe('id schema', () => {
     expect(content).toContain('const id = z.coerce.number()')
   })
 
-  it('uses strings for MongoDB ids', () => {
+  // Prisma fails with any other string, which would be answered as a 500
+  it('only accepts the format of MongoDB ids', () => {
     const content = renderTemplate('api/schemas/id.ts.ejs', { dbIsSQL: false })
 
-    expect(content).toContain('const id = z.string()')
+    expect(content).toContain(
+      "const id = z.string().regex(/^[\\da-f]{24}$/i, 'Invalid id')"
+    )
   })
 })

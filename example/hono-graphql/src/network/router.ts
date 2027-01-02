@@ -1,5 +1,7 @@
 import type { OpenAPIHono } from '@hono/zod-openapi'
 import { HTTPException } from 'hono/http-exception'
+import type { ContentfulStatusCode } from 'hono/utils/http-status'
+import httpErrors from 'http-errors'
 import { ZodError } from 'zod'
 
 import { response } from './response'
@@ -29,7 +31,10 @@ const applyRoutes = (app: OpenAPIHono): void => {
         status: 422
       })
     }
-    const status = error instanceof HTTPException ? error.status : 500
+    const status =
+      error instanceof HTTPException || httpErrors.isHttpError(error)
+        ? (error.status as ContentfulStatusCode)
+        : 500
     return response({
       error: true,
       message: error.message,

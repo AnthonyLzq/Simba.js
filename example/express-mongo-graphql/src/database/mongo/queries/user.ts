@@ -1,4 +1,4 @@
-import type { User } from '@prisma/client'
+import { Prisma, type User } from '@prisma/client'
 import debug from 'debug'
 
 import { dbConnection } from '../connection'
@@ -13,6 +13,11 @@ const userDBOtoDTO = (userDBO: User) =>
     createdAt: userDBO.createdAt.toISOString(),
     updatedAt: userDBO.updatedAt.toISOString()
   }) satisfies UserDTO
+
+// Error of Prisma when the record to update or delete does not exist
+const isNotFound = (error: unknown) =>
+  error instanceof Prisma.PrismaClientKnownRequestError &&
+  error.code === 'P2025'
 
 const store = async (userData: UserSchema) => {
   try {
@@ -29,7 +34,7 @@ const store = async (userData: UserSchema) => {
       content: error
     })
 
-    return null
+    throw error
   }
 }
 
@@ -48,7 +53,9 @@ const removeById = async (id: Id) => {
       content: error
     })
 
-    return false
+    if (isNotFound(error)) return false
+
+    throw error
   }
 }
 
@@ -69,7 +76,7 @@ const getById = async (id: Id) => {
       content: error
     })
 
-    return null
+    throw error
   }
 }
 
@@ -91,7 +98,9 @@ const update = async (id: Id, user: UserSchema) => {
       content: error
     })
 
-    return null
+    if (isNotFound(error)) return null
+
+    throw error
   }
 }
 
