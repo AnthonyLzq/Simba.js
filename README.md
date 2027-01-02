@@ -193,7 +193,7 @@ Also, if you are interested in the folder structure of each case, please take a 
 
 - **Prisma v6**: Generated projects use Prisma v6 (pinned). Prisma v7 is **not** used because it does not support MongoDB. When Prisma v7 adds MongoDB support, Simba.js will be updated accordingly.
 - You are able to run a server that has one main route, `home` (`/`), your entity route (e.g. `api/user` or `api/user/:id` for the default `User` entity) and `docs` (`api/docs`), in case you are not using GraphQL. The route name is derived from the entity name you provide.
-- In case you are using GraphQL, there are 3 mutations (`store`, `update`, and `deleteById`) and 1 query available (`getById`), you can find them in the playground under the route `/api`.
+- In case you are using GraphQL, there are 3 mutations (`store`, `update`, and `deleteById`) and 1 query available (`getById`), you can find them in the playground under the route `/graphql`.
 - To connect your server with your database, you need to provide your database url in the `.env`, except if you choose `sqlite`. By default, Simba will try to connect to a local database. The content of the `.env` file is:
 
   ```bash
@@ -308,10 +308,6 @@ As `dependencies`:
 - [`graphql-scalars`](https://www.npmjs.com/package/graphql-scalars)
 - [`reflect-metadata`](https://www.npmjs.com/package/reflect-metadata)
 - [`type-graphql`](https://www.npmjs.com/package/type-graphql/v/2.0.0-rc.3)
-
-As `devDependencies`:
-- [`@swc/core`](https://www.npmjs.com/package/@swc/core)
-- [`unplugin-swc`](https://www.npmjs.com/package/unplugin-swc)
 
 ### Express case
 
