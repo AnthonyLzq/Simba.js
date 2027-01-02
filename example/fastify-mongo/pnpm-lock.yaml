@@ -23,9 +23,6 @@ importers:
       debug:
         specifier: ^4.4.3
         version: 4.4.3(supports-color@5.5.0)
-      dotenv:
-        specifier: ^18.0.10
-        version: 18.0.10
       fastify:
         specifier: ^5.12.10
         version: 5.12.10
@@ -60,6 +57,9 @@ importers:
       commit-and-tag-version:
         specifier: ^13.6.3
         version: 13.6.3(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.6)
+      dotenv:
+        specifier: ^18.0.10
+        version: 18.0.10
       nodemon:
         specifier: ^3.1.15
         version: 3.1.15
