@@ -296,7 +296,6 @@ As `devDependencies`:
 - [`tsx`](https://www.npmjs.com/package/tsx)
 - [`typescript`](https://www.npmjs.com/package/typescript)
 - [`vite`](https://www.npmjs.com/package/vite)
-- [`vite-tsconfig-paths`](https://www.npmjs.com/package/vite-tsconfig-paths)
 - [`vitest`](https://www.npmjs.com/package/vitest)
 
 ### In case you are using GraphQL
