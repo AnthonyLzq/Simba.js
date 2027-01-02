@@ -4,6 +4,6 @@
   "private": true,
   "dependencies": {
     "@prisma/client": "^6.19.3",
-    "mongodb": "^7.10.1"
+    "mongodb": "^8.0.0"
   }
 }
