@@ -138,7 +138,16 @@
     "jest": "^30.5.2",
     "knex": "^3.3.0",
     "mongodb": "^7.10.1",
+    "np": "^12.1.1",
     "pg": "^8.23.1"
+  },
+  "overrides": {
+    "external-editor": {
+      "tmp": "^0.2.7"
+    },
+    "ignore-walk": {
+      "minimatch": "^11.0.8"
+    }
   },
   "repository": {
     "type": "git",
@@ -159,6 +168,9 @@
       "commit": true,
       "bump": true
     }
+  },
+  "np": {
+    "testScript": "test:unit"
   },
   "engines": {
     "npm": ">=10.9.0",
