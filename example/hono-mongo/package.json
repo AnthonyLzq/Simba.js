@@ -21,7 +21,6 @@
     "@hono/zod-openapi": "^1.8.0",
     "@prisma/client": "^6.19.3",
     "debug": "^4.4.3",
-    "dotenv": "^18.0.10",
     "hono": "^5.0.5",
     "http-errors": "^2.0.1",
     "mongodb": "^7.10.1",
@@ -34,6 +33,7 @@
     "@types/node": "^26.6.12",
     "axios": "^1.23.0",
     "commit-and-tag-version": "^13.6.3",
+    "dotenv": "^18.0.10",
     "nodemon": "^3.1.15",
     "prisma": "^6.19.3",
     "tsx": "^4.23.18",
@@ -50,6 +50,6 @@
     "ignore": [
       "src/**/*.test.ts"
     ],
-    "exec": "DEBUG=App:* tsx ./src/index"
+    "exec": "DEBUG=App:* tsx -r dotenv/config ./src/index"
   }
 }

@@ -67,6 +67,7 @@
 - Root DB scripts and integration tests expect env vars:
   - SQL: `DATABASE_URL`
   - Mongo: `MONGO_URI`
+- The generated server must not depend on `dotenv`. Only `service`, the tests and the Prisma CLI load the `.env` file. `start` expects the variables to be injected by the environment. With MongoDB, Prisma 6 also reads the `.env` on its own.
 - Generator behavior for `.env` values depends on `NODE_ENV` (`ci`/`local` use external URIs; otherwise defaults are scaffolded) in `lib/src/functions/api/index.js`.
 
 ## Project-specific coding conventions

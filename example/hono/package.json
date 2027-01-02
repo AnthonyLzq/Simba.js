@@ -22,7 +22,6 @@
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "debug": "^4.4.3",
-    "dotenv": "^18.0.10",
     "hono": "^5.0.5",
     "http-errors": "^2.0.1",
     "zod": "^4.6.7"
@@ -34,6 +33,7 @@
     "@types/node": "^26.6.12",
     "axios": "^1.23.0",
     "commit-and-tag-version": "^13.6.3",
+    "dotenv": "^18.0.10",
     "nodemon": "^3.1.15",
     "prisma": "^7.10.1",
     "tsx": "^4.23.18",
@@ -50,6 +50,6 @@
     "ignore": [
       "src/**/*.test.ts"
     ],
-    "exec": "DEBUG=App:* tsx ./src/index"
+    "exec": "DEBUG=App:* tsx -r dotenv/config ./src/index"
   }
 }

@@ -24,7 +24,6 @@
     "@prisma/client": "^6.19.3",
     "class-validator": "^0.15.1",
     "debug": "^4.4.3",
-    "dotenv": "^18.0.10",
     "fastify": "^5.12.10",
     "fastify-type-provider-zod": "^7.0.0",
     "graphql": "^16.16.0",
@@ -42,6 +41,7 @@
     "@types/node": "^26.6.12",
     "axios": "^1.23.0",
     "commit-and-tag-version": "^13.6.3",
+    "dotenv": "^18.0.10",
     "nodemon": "^3.1.15",
     "prisma": "^6.19.3",
     "tsx": "^4.23.18",
@@ -58,6 +58,6 @@
     "ignore": [
       "src/**/*.test.ts"
     ],
-    "exec": "DEBUG=App:* tsx ./src/index"
+    "exec": "DEBUG=App:* tsx -r dotenv/config ./src/index"
   }
 }
