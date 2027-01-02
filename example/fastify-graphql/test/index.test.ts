@@ -206,6 +206,25 @@ describe('Simba.js tests', () => {
         expect(data.errors?.[0].message).toBe(INTERNAL_SERVER_ERROR)
       })
     })
+
+    describe('API: malformed JSON', () => {
+      it('Should return 400', async () => {
+        const result = await axios.post(
+          `${BASE_URL}/graphql`,
+          '{',
+          {
+            headers: { 'Content-Type': 'application/json' },
+            // Otherwise axios turns the text into a valid JSON
+            transformRequest: data => data,
+            validateStatus: () => true
+          }
+        )
+
+        expect(result.status).toBe(400)
+        expect(result.data.error).toBe(true)
+        expect(baseResponseDto.safeParse(result.data).success).toBe(true)
+      })
+    })
   })
 
   afterAll(async () => {
