@@ -14,6 +14,8 @@ Set up a modern backend app by running one command. This project has the goal to
 
 ## Installation
 
+Node.js 24 (24.11 or newer), or 26 or newer, is required.
+
 This package is meant to be installed globally in your computer by using:
 
 ```bash
@@ -60,21 +62,23 @@ Usage:
 by one.
 
 Options:
-  -N, --projectName              Project name.
-  -D, --projectDescription       Project description.
-  -a, --author                   Author of the project.
-  -e, --email                    Email of the author.
+  -N, --projectName              Project name.                          [string]
+  -D, --projectDescription       Project description.                   [string]
+  -a, --author                   Author of the project.                 [string]
+  -e, --email                    Email of the author.                   [string]
   -l, --license                  Type of license for the project, it can be one
                                  of: MIT, Apache 2.0, MPL 2.0, LGPL 3.0, GPL 3.0
                                  and AGPL 3.0, in lowercase without its version.
-                                                         [default: "unlicensed"]
-  -v, --version                  Project initial version.     [default: "0.1.0"]
-  -y, --licenseYear              Year when the license starts. [default: "2026"]
+                                                [string] [default: "unlicensed"]
+  -v, --version                  Project initial version.
+                                                     [string] [default: "0.1.0"]
+  -y, --licenseYear              Year when the license starts.
+                                                      [string] [default: "2027"]
   -m, --manager                  Which package manager you want to use,
                                  available package managers are: npm, yarn and
-                                 pnpm.                         [default: "pnpm"]
+                                 pnpm.                [string] [default: "pnpm"]
   -f, --mainFile                 Main file of the project.
-                                                       [default: "src/index.ts"]
+                                              [string] [default: "src/index.ts"]
   -q, --questions                Whether or not you want to be asked to answer
                                  the questions related to the project one by
                                  one.                 [boolean] [default: false]
@@ -85,16 +89,16 @@ Options:
   -g, --graphql                  Whether or not you want to use GraphQL for your
                                  project.             [boolean] [default: false]
       --ghat, --gh-action-tests  Whether or not you want to have a GitHub Action
-                                 with a CI for your tests and linting. If this
-                                 option is set to true, the tests flag must be
-                                 set to true.                   [default: false]
+                                 with a CI for your tests and linting.
+                                                      [boolean] [default: false]
   -E, --entity                   Name of the main entity/model to generate
-                                 (PascalCase). Default: User.  [default: "User"]
+                                 (PascalCase). Default: User.
+                                                      [string] [default: "User"]
   -d, --database                 Which database you want to use, available
                                  databases are: MongoDB (mongo), PostgreSQL
                                  (postgres), MySQL (mysql), MariaDB (mariadb),
                                  Sqlite (sqlite) and Microsoft SQL Server
-                                 (sqlServer).                 [default: "mongo"]
+                                 (sqlServer).        [string] [default: "mongo"]
   -h, --help                     Show help                             [boolean]
 
 Examples:
@@ -187,13 +191,23 @@ Also, if you are interested in the folder structure of each case, please take a 
 
 ### Some considerations
 
-- **Prisma v6**: Generated projects use Prisma v6 (pinned). Prisma v7 is **not** used because it does not support MongoDB. When Prisma v7 adds MongoDB support, Simba.js will be updated accordingly.
+- **Prisma**: projects with a relational database use Prisma v7 with its driver adapter, and the client is generated in `src/database/<database>/generated` every time the packages are installed. Projects with MongoDB stay in Prisma v6, because v7 does not support MongoDB. Take into account that Prisma v6 stopped receiving updates in November 2026.
+- **Types**: neither `tsx` nor Vitest check them, so a type error does not stop the server or the tests. Use the `typecheck` script, which covers `src` and `test`. The GitHub Action runs it before the tests.
 - You are able to run a server that has one main route, `home` (`/`), your entity route (e.g. `api/user` or `api/user/:id` for the default `User` entity) and `docs` (`api/docs`), in case you are not using GraphQL. The route name is derived from the entity name you provide.
-- In case you are using GraphQL, there are 3 mutations (`store`, `update`, and `deleteById`) and 1 query available (`getById`), you can find them in the playground under the route `/api`.
-- To connect your server with your database, you need to provide your database url in the `.env`, except if you choose `sqlite`. By default, Simba will try to connect to a local database. The content of the `.env` file is:
+- In case you are using GraphQL, there are 3 mutations (`store`, `update`, and `deleteById`) and 1 query available (`getById`), you can find them in the playground under the route `/graphql`.
+- **Errors**: the three frameworks answer `{ "error": true, "message": "..." }`, with `400` for a malformed JSON, `422` for invalid data, `404` when the record does not exist and `500` when the database fails. With GraphQL, the errors of the operations are in `errors`. The queries throw the errors of the database, and the services give them their status.
+- To connect your server with your database, you need to provide your database url. The `service` script, the tests and the Prisma CLI read it from the `.env`. The `start` script does not, because in production the environment has to inject the variables (with MongoDB, Prisma v6 also reads the `.env` on its own). If you choose `sqlite` a local file is used. By default, Simba will try to connect to a local database. The content of the `.env` file is:
 
   ```bash
   DATABASE_URL = mongodb://mongo:mongo@mongo:27017/${projectName} # in case you choose mongo
+  # or
+  DATABASE_URL = mysql://mysql:mysql@mysql:3306/${projectName} # in case you choose mysql
+  # or
+  DATABASE_URL = mysql://mariadb:mariadb@mariadb:3306/${projectName} # in case you choose mariadb
+  # or
+  DATABASE_URL = sqlserver://sqlserver:1433;database=${projectName};user=sa;password=sqlServer;trustServerCertificate=true # in case you choose sqlServer
+  # or
+  DATABASE_URL = file:./dev.db # in case you choose sqlite
   # or
   DATABASE_URL = postgres://postgres:postgres@postgres:5432/${projectName} # in case you choose postgres
   ```
@@ -263,6 +277,8 @@ Please check the [`changelog.md`](https://github.com/AnthonyLzq/simba.js/blob/ma
 
 ## <a name="notes"></a>Notes
 
+The generated `package.json` uses fixed version ranges, so a new major release of a library can not break your project. They are declared in [`lib/src/versions/package.json`](./lib/src/versions/package.json), and the ones that only apply to MongoDB in [`lib/src/versions/mongo/package.json`](./lib/src/versions/mongo/package.json). If you use `pnpm`, a `pnpm-workspace.yaml` is generated too, with the packages that are allowed to run their install scripts.
+
 Here is the list of the packages that are being installed, as `dependencies`:
 
 - [`@prisma/client`](https://www.npmjs.com/package/@prisma/client)
@@ -283,7 +299,7 @@ As `devDependencies`:
 - [`commit-and-tag-version`](https://www.npmjs.com/package/commit-and-tag-version)
 - [`tsx`](https://www.npmjs.com/package/tsx)
 - [`typescript`](https://www.npmjs.com/package/typescript)
-- [`vite-tsconfig-paths`](https://www.npmjs.com/package/vite-tsconfig-paths)
+- [`vite`](https://www.npmjs.com/package/vite)
 - [`vitest`](https://www.npmjs.com/package/vitest)
 
 ### In case you are using GraphQL
@@ -295,10 +311,6 @@ As `dependencies`:
 - [`graphql-scalars`](https://www.npmjs.com/package/graphql-scalars)
 - [`reflect-metadata`](https://www.npmjs.com/package/reflect-metadata)
 - [`type-graphql`](https://www.npmjs.com/package/type-graphql/v/2.0.0-rc.3)
-
-As `devDependencies`:
-- [`@swc/core`](https://www.npmjs.com/package/@swc/core)
-- [`unplugin-swc`](https://www.npmjs.com/package/unplugin-swc)
 
 ### Express case
 
@@ -338,36 +350,16 @@ As `dependencies`:
 
 ### Database drivers
 
-#### PostgreSQL case
-
 As `dependencies`:
 
-- [`pg`](https://www.npmjs.com/package/pg)
-- [`pg-hstore`](https://www.npmjs.com/package/pg-hstore)
-
-#### MySql case
-
-As `dependencies`:
-
-- [`mysql2`](https://www.npmjs.com/package/mysql2)
-
-#### MariaDB case
-
-As `dependencies`:
-
-- [`mariadb`](https://www.npmjs.com/package/mariadb)
-
-#### Sqlite case
-
-As `dependencies`:
-
-- [`sqlite3`](https://www.npmjs.com/package/sqlite3)
-
-#### SQLServer case
-
-As `dependencies`:
-
-- [`tedious`](https://www.npmjs.com/package/tedious)
+| Database | Package |
+|---|---|
+| MongoDB | [`mongodb`](https://www.npmjs.com/package/mongodb) |
+| PostgreSQL | [`@prisma/adapter-pg`](https://www.npmjs.com/package/@prisma/adapter-pg) |
+| MySQL | [`@prisma/adapter-mariadb`](https://www.npmjs.com/package/@prisma/adapter-mariadb) |
+| MariaDB | [`@prisma/adapter-mariadb`](https://www.npmjs.com/package/@prisma/adapter-mariadb) |
+| Sqlite | [`@prisma/adapter-better-sqlite3`](https://www.npmjs.com/package/@prisma/adapter-better-sqlite3) |
+| Microsoft SQL Server | [`@prisma/adapter-mssql`](https://www.npmjs.com/package/@prisma/adapter-mssql) |
 
 Feel free to contribute to this project. Every contribution will be appreciated.
 

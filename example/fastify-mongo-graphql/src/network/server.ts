@@ -10,7 +10,7 @@ import fastifyApollo, {
 } from '@as-integrations/fastify'
 
 import { dbConnection } from 'database'
-import { applyRoutes } from './router'
+import { applyErrorHandlers, applyRoutes } from './router'
 import { buildSchemas } from './resolvers'
 import type { Log } from 'utils'
 
@@ -28,6 +28,7 @@ class Server implements Log {
   }
 
   async #config() {
+    applyErrorHandlers(this.#app)
     await this.#apolloConfig()
     this.#app.register(require('@fastify/cors'), {})
     this.#app.addHook('preHandler', (_request, reply, done) => {

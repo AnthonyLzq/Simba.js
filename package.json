@@ -21,9 +21,9 @@
     "build:sql": "npm run rm:sql && npm run db:create:sql && npm run build:express && npm run build:fastify && npm run build:hono && npm run build:express:graphql && npm run build:fastify:graphql && npm run build:hono:graphql",
     "build:express:all": "npm run db:create && npm run build:express && npm run build:express:mongo && npm run build:express:graphql && npm run build:express:mongo:graphql",
     "build:fastify:all": "npm run db:create && npm run build:fastify && npm run build:fastify:mongo && npm run build:fastify:graphql && npm run build:fastify:mongo:graphql",
-    "build:express": "npm run db:create:sql && npm run rm:express && npm run cd:mv:example && node -r dotenv/config ./bin -N example/express -D 'This is a test using Express with Prisma and PostgreSQL' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H --tests --ghat -d postgres && npm run rm:git:express:mongo",
-    "build:express:mongo": "npm run db:create:mongo && npm run rm:express:mongo && npm run cd:mv:example && node -r dotenv/config ./bin -N example/express-mongo -D 'This is a test using Express with Prisma and MongoDB' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H --tests --ghat && npm run rm:git:express",
-    "build:fastify": "npm run db:create:sql && npm run rm:fastify && npm run cd:mv:example && node -r dotenv/config ./bin -N example/fastify -D 'This is a test using Fastify with Prisma and PostgreSQL' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H--tests --ghat -d postgres -F && npm run rm:git:fastify",
+    "build:express": "npm run db:create:sql && npm run rm:express && npm run cd:mv:example && node -r dotenv/config ./bin -N example/express -D 'This is a test using Express with Prisma and PostgreSQL' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H --tests --ghat -d postgres && npm run rm:git:express",
+    "build:express:mongo": "npm run db:create:mongo && npm run rm:express:mongo && npm run cd:mv:example && node -r dotenv/config ./bin -N example/express-mongo -D 'This is a test using Express with Prisma and MongoDB' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H --tests --ghat && npm run rm:git:express:mongo",
+    "build:fastify": "npm run db:create:sql && npm run rm:fastify && npm run cd:mv:example && node -r dotenv/config ./bin -N example/fastify -D 'This is a test using Fastify with Prisma and PostgreSQL' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H --tests --ghat -d postgres -F && npm run rm:git:fastify",
     "build:fastify:mongo": "npm run db:create:mongo && npm run rm:fastify:mongo && npm run cd:mv:example && node -r dotenv/config ./bin -N example/fastify-mongo -D 'This is a test using Fastify with Prisma and MongoDB' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H --tests --ghat -F && npm run rm:git:fastify:mongo",
     "build:express:graphql": "npm run db:create:sql && npm run rm:express:graphql && npm run cd:mv:example && node -r dotenv/config ./bin -N example/express-graphql -D 'This is a test using Express with GraphQL with Prisma and PostgreSQL' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H -g --tests --ghat -d postgres && npm run rm:git:express:graphql",
     "build:express:mongo:graphql": "npm run db:create:mongo && npm run rm:express:mongo:graphql && npm run cd:mv:example && node -r dotenv/config ./bin -N example/express-mongo-graphql -D 'This is a test using Express with GraphQL with Prisma and MongoDB' -a AnthonyLzq -e sluzquinosa@uni.pe -l mit -H -g --tests --ghat && npm run rm:git:express:mongo:graphql",
@@ -70,19 +70,10 @@
     "test:hono:mongo:ci": "if [ -d \"example/hono-mongo/node_modules\" ]; then npm run test:ci --prefix example/hono-mongo; else echo 'Can not run the test for hono-mongo api because the dependencies are not installed'; fi",
     "test:hono:graphql:ci": "if [ -d \"example/hono-graphql/node_modules\" ]; then npm run test:ci --prefix example/hono-graphql; else echo 'Can not run the test for hono-graphql api because the dependencies are not installed'; fi",
     "test:hono:mongo:graphql:ci": "if [ -d \"example/hono-mongo-graphql/node_modules\" ]; then npm run test:ci --prefix example/hono-mongo-graphql; else echo 'Can not run the test for hono-mongo-graphql api because the dependencies are not installed'; fi",
-    "list:directory:tree:express": "if [ -f \"projectStructureExamples/express.txt\" ]; then rm projectStructureExamples/express.txt; fi && tree example/express -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/express.txt",
-    "list:directory:tree:express:mongo": "if [ -f \"projectStructureExamples/express-mongo.txt\" ]; then rm projectStructureExamples/express-mongo.txt; fi && tree example/express-mongo -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/express-mongo.txt",
-    "list:directory:tree:fastify": "if [ -f \"projectStructureExamples/fastify.txt\" ]; then rm projectStructureExamples/fastify.txt; fi && tree example/fastify -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/fastify.txt",
-    "list:directory:tree:fastify:mongo": "if [ -f \"projectStructureExamples/fastify-mongo.txt\" ]; then rm projectStructureExamples/fastify-mongo.txt; fi && tree example/fastify-mongo -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/fastify-mongo.txt",
-    "list:directory:tree:express:graphql": "if [ -f \"projectStructureExamples/express-graphql.txt\" ]; then rm projectStructureExamples/express-graphql.txt; fi && tree example/express-graphql -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/express-graphql.txt",
-    "list:directory:tree:express:mongo:graphql": "if [ -f \"projectStructureExamples/express-mongo-graphql.txt\" ]; then rm projectStructureExamples/express-mongo-graphql.txt; fi && tree example/express-mongo-graphql -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/express-mongo-graphql.txt",
-    "list:directory:tree:fastify:graphql": "if [ -f \"projectStructureExamples/fastify-graphql.txt\" ]; then rm projectStructureExamples/fastify-graphql.txt; fi && tree example/fastify-graphql -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/fastify-graphql.txt",
-    "list:directory:tree:fastify:mongo:graphql": "if [ -f \"projectStructureExamples/fastify-mongo-graphql.txt\" ]; then rm projectStructureExamples/fastify-mongo-graphql.txt; fi && tree example/fastify-mongo-graphql -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/fastify-mongo-graphql.txt",
-    "list:directory:tree:hono": "if [ -f \"projectStructureExamples/hono.txt\" ]; then rm projectStructureExamples/hono.txt; fi && tree example/hono -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/hono.txt",
-    "list:directory:tree:hono:mongo": "if [ -f \"projectStructureExamples/hono-mongo.txt\" ]; then rm projectStructureExamples/hono-mongo.txt; fi && tree example/hono-mongo -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/hono-mongo.txt",
-    "list:directory:tree:hono:graphql": "if [ -f \"projectStructureExamples/hono-graphql.txt\" ]; then rm projectStructureExamples/hono-graphql.txt; fi && tree example/hono-graphql -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/hono-graphql.txt",
-    "list:directory:tree:hono:mongo:graphql": "if [ -f \"projectStructureExamples/hono-mongo-graphql.txt\" ]; then rm projectStructureExamples/hono-mongo-graphql.txt; fi && tree example/hono-mongo-graphql -a --dirsfirst --sort name -I node_modules | cut -d'/' -f 2 | tail -n +2 >> projectStructureExamples/hono-mongo-graphql.txt",
-    "list:directory:tree:examples": "npm run rm:project:structures && npm run list:directory:tree:express && npm run list:directory:tree:express:mongo && npm run list:directory:tree:fastify && npm run list:directory:tree:fastify:mongo && npm run list:directory:tree:hono && npm run list:directory:tree:hono:mongo && npm run list:directory:tree:express:graphql && npm run list:directory:tree:express:mongo:graphql && npm run list:directory:tree:fastify:graphql && npm run list:directory:tree:fastify:mongo:graphql && npm run list:directory:tree:hono:graphql && npm run list:directory:tree:hono:mongo:graphql",
+    "lock:versions": "npm i --package-lock-only --prefix lib/src/versions && npm i --package-lock-only --prefix lib/src/versions/mongo",
+    "typecheck:examples": "for dir in example/*/node_modules; do npm run typecheck --prefix \"${dir%/node_modules}\" || exit 1; done",
+    "audit:examples": "node ./scripts/audit.js",
+    "list:directory:tree:examples": "node ./scripts/listExamples.js",
     "rm": "if [ -d \"example\" ]; then rm -rf example; fi",
     "rm:mongo": "if [ -d \"example/express-mongo\" ]; then rm -rf example/express-mongo; fi && if [ -d \"example/express-mongo-graphql\" ]; then rm -rf example/express-mongo-graphql; fi && if [ -d \"example/fastify-mongo\" ]; then rm -rf example/fastify-mongo; fi && if [ -d \"example/fastify-mongo-graphql\" ]; then rm -rf example/fastify-mongo-graphql; fi && if [ -d \"example/hono-mongo\" ]; then rm -rf example/hono-mongo; fi && if [ -d \"example/hono-mongo-graphql\" ]; then rm -rf example/hono-mongo-graphql; fi",
     "rm:sql": "if [ -d \"example/express\" ]; then rm -rf example/express; fi && if [ -d \"example/express-graphql\" ]; then rm -rf example/express-graphql; fi && if [ -d \"example/fastify\" ]; then rm -rf example/fastify; fi && if [ -d \"example/fastify-graphql\" ]; then rm -rf example/fastify-graphql; fi && if [ -d \"example/hono\" ]; then rm -rf example/hono; fi && if [ -d \"example/hono-graphql\" ]; then rm -rf example/hono-graphql; fi",
@@ -110,7 +101,6 @@
     "rm:git:hono:mongo": "if [ -d \"example/hono-mongo/.git\" ]; then rm -rf example/hono-mongo/.git; fi",
     "rm:git:hono:graphql": "if [ -d \"example/hono-graphql/.git\" ]; then rm -rf example/hono-graphql/.git; fi",
     "rm:git:hono:mongo:graphql": "if [ -d \"example/hono-mongo-graphql/.git\" ]; then rm -rf example/hono-mongo-graphql/.git; fi",
-    "rm:project:structures": "if [ -d \"projectStructureExamples\" ]; then rm -rf projectStructureExamples/*; fi",
     "cd:mv:example": "if [ ! -d \"example\" ]; then mkdir example && cd example; fi",
     "release": "commit-and-tag-version",
     "version": "npm run release && npm run list:directory:tree:examples && git add ."
@@ -134,21 +124,21 @@
   "license": "MIT",
   "dependencies": {
     "cli-progress": "3.12.0",
-    "ejs": "^4.0.1",
+    "ejs": "^7.0.2",
     "picocolors": "^1.1.1",
     "pluralize": "^8.0.0",
     "prompts": "2.4.2",
-    "yargs": "17.7.2"
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.4",
+    "@biomejs/biome": "^2.6.12",
     "@types/jest": "30.0.0",
-    "commit-and-tag-version": "^12.6.1",
-    "dotenv": "17.3.1",
-    "jest": "30.2.0",
-    "knex": "3.1.0",
-    "mongodb": "7.1.0",
-    "pg": "8.18.0"
+    "commit-and-tag-version": "^13.6.3",
+    "dotenv": "^18.0.10",
+    "jest": "^30.5.2",
+    "knex": "^3.3.0",
+    "mongodb": "^7.10.1",
+    "pg": "^8.23.1"
   },
   "repository": {
     "type": "git",
@@ -160,7 +150,8 @@
   "homepage": "https://github.com/AnthonyLzq/simba.js#readme",
   "files": [
     "lib",
-    "bin"
+    "bin",
+    "!lib/src/versions/**/package-lock.json"
   ],
   "commit-and-tag-version": {
     "skip": {
@@ -170,7 +161,7 @@
     }
   },
   "engines": {
-    "npm": ">=8.0.0",
-    "node": ">=20.0.0"
+    "npm": ">=10.9.0",
+    "node": "^24.11.0 || >=26.0.0"
   }
 }

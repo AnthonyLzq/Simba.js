@@ -7,7 +7,7 @@ import {
 
 import { dbConnection } from 'database'
 import type { Log } from 'utils'
-import { applyRoutes } from './router'
+import { applyErrorHandlers, applyRoutes } from './router'
 
 const d = debug('App:Network:Server')
 const PORT = process.env.PORT ? parseInt(process.env.PORT) : 1996
@@ -22,6 +22,7 @@ class Server implements Log {
   }
 
   async #config() {
+    applyErrorHandlers(this.#app)
     this.#app.register(require('@fastify/cors'), {})
     this.#app.addHook('preHandler', (_req, reply, done) => {
       reply.header('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE')

@@ -4,26 +4,44 @@
   "main": "src/index.ts",
   "description": "This is a test using Fastify with Prisma and MongoDB",
   "scripts": {
+    "postinstall": "prisma generate",
     "lint": "biome check --write src/",
     "service": "nodemon",
     "start": "tsx src/index.ts",
     "release": "commit-and-tag-version",
     "test:ci": "vitest run",
-    "test:local": "NODE_ENV=local vitest run"
+    "test:local": "NODE_ENV=local vitest run",
+    "typecheck": "tsc -p tsconfig.base.json --rootDir . --noEmit"
   },
   "author": "AnthonyLzq <sluzquinosa@uni.pe>",
   "license": "MIT",
+
   "dependencies": {
-    "@fastify/cors": "^11.2.0",
-    "@fastify/swagger": "^9.7.0",
-    "@fastify/swagger-ui": "^5.2.5",
-    "@prisma/client": "^6.19.2",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@prisma/client": "^6.19.3",
     "debug": "^4.4.3",
-    "fastify": "^5.7.4",
-    "fastify-type-provider-zod": "^6.1.0",
+    "fastify": "^5.12.10",
+    "fastify-type-provider-zod": "^7.0.0",
     "http-errors": "^2.0.1",
-    "mongodb": "^7.1.0",
-    "zod": "^4.3.6"
+    "mongodb": "^7.10.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/debug": "^4.1.13",
+    "@types/http-errors": "^2.0.5",
+    "@types/node": "^26.6.12",
+    "axios": "^1.23.0",
+    "commit-and-tag-version": "^13.6.3",
+    "dotenv": "^18.0.10",
+    "nodemon": "^3.1.15",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
   "nodemonConfig": {
     "watch": [
@@ -34,21 +52,6 @@
     "ignore": [
       "src/**/*.test.ts"
     ],
-    "exec": "DEBUG=App:* npx tsx -r dotenv/config ./src/index"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "^2.4.4",
-    "@types/debug": "^4.1.12",
-    "@types/http-errors": "^2.0.5",
-    "@types/node": "^25.3.1",
-    "axios": "^1.13.5",
-    "commit-and-tag-version": "^12.6.1",
-    "dotenv": "^17.3.1",
-    "nodemon": "^3.1.14",
-    "prisma": "^6.19.2",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3",
-    "vite-tsconfig-paths": "^6.1.1",
-    "vitest": "^4.0.18"
+    "exec": "DEBUG=App:* tsx -r dotenv/config ./src/index"
   }
 }

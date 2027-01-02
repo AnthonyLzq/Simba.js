@@ -1,12 +1,12 @@
-FROM node:22-alpine
+FROM node:26-alpine
 
-RUN corepack enable
+RUN npm i -g pnpm@12
 
 WORKDIR /app
 
 COPY . ./
 
-RUN pnpm i
+RUN pnpm install
 
 EXPOSE 1996
 

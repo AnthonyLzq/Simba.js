@@ -1,7 +1,8 @@
 import axios from 'axios'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import z from 'zod'
 
+import { dbConnection } from '../src/database'
 import { Server } from '../src/network'
 import { userDto } from '../src/schemas'
 
@@ -12,6 +13,22 @@ const baseResponseDto = z.object({
 })
 
 type BaseResponseDTO = z.infer<typeof baseResponseDto>
+type ErrorsDTO = { errors?: { message: string }[] }
+
+const NOT_FOUND = 'The requested user does not exists'
+const INTERNAL_SERVER_ERROR = 'Something went wrong'
+const userData = {
+  lastName: 'Lzq',
+  name: 'Anthony'
+}
+
+const mockDatabaseError = async () => {
+  const client = await dbConnection().connect()
+
+  return vi
+    .spyOn(client.user, 'create')
+    .mockRejectedValueOnce(new Error('The database is not available'))
+}
 
 describe('Simba.js tests', () => {
   beforeAll(async () => {
@@ -151,6 +168,61 @@ describe('Simba.js tests', () => {
 
         expect(result.status).toBe(200)
         expect(deleteUserResponse.safeParse(result.data).success).toBe(true)
+      })
+    })
+
+    // The user was deleted by the previous test
+    describe('API: user that does not exist', () => {
+      it.each([
+        ['getById', 'query q($id: String!) { getById(id: $id) { id } }'],
+        [
+          'update',
+          'mutation m($id: String!, $user: UserInput!) { update(id: $id, user: $user) { id } }'
+        ],
+        ['deleteById', 'mutation m($id: String!) { deleteById(id: $id) }']
+      ])('Should return a not found error: %s', async (operation, query) => {
+        const { data } = await axios.post<ErrorsDTO>(`${BASE_URL}/graphql`, {
+          query,
+          variables: {
+            id: userID,
+            ...(operation === 'update' && { user: userData })
+          }
+        })
+
+        expect(data.errors?.[0].message).toBe(NOT_FOUND)
+      })
+    })
+
+    describe('API: database error', () => {
+      it('Should not hide the error', async () => {
+        const create = await mockDatabaseError()
+        const { data } = await axios.post<ErrorsDTO>(`${BASE_URL}/graphql`, {
+          query:
+            'mutation m($user: UserInput!) { store(user: $user) { id } }',
+          variables: { user: userData }
+        })
+
+        expect(create).toHaveBeenCalledOnce()
+        expect(data.errors?.[0].message).toBe(INTERNAL_SERVER_ERROR)
+      })
+    })
+
+    describe('API: malformed JSON', () => {
+      it('Should return 400', async () => {
+        const result = await axios.post(
+          `${BASE_URL}/graphql`,
+          '{',
+          {
+            headers: { 'Content-Type': 'application/json' },
+            // Otherwise axios turns the text into a valid JSON
+            transformRequest: data => data,
+            validateStatus: () => true
+          }
+        )
+
+        expect(result.status).toBe(400)
+        expect(result.data.error).toBe(true)
+        expect(baseResponseDto.safeParse(result.data).success).toBe(true)
       })
     })
   })

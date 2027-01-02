@@ -1,0 +1,9 @@
+{
+  "name": "simba-generated-versions-mongo",
+  "description": "Versions that only the generated projects with MongoDB use",
+  "private": true,
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "mongodb": "^7.10.1"
+  }
+}

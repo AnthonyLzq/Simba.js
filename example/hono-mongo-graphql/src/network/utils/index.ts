@@ -1,4 +1,15 @@
+import type { Context } from 'hono'
+import httpErrors from 'http-errors'
 import { type ZodType, z } from 'zod'
+
+// Hono throws a SyntaxError, which would be answered as a 500
+const parseJson = async (c: Context) => {
+  try {
+    return await c.req.json()
+  } catch {
+    throw new httpErrors.BadRequest('The body is not a valid JSON')
+  }
+}
 
 const jsonResponse = (schema: ZodType, description: string) => ({
   description,
@@ -20,4 +31,4 @@ const jsonBody = (schema: ZodType) => ({
   }
 })
 
-export { jsonResponse, jsonBody }
+export { jsonResponse, jsonBody, parseJson }

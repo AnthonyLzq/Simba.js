@@ -1,16 +1,12 @@
-import type { FastifyInstance } from 'fastify'
-import { HttpError } from 'http-errors'
+import type { FastifyError, FastifyInstance } from 'fastify'
 
 import { response } from './response'
 import { Home, Docs } from './routes'
 
 const routers = [Home]
-const applyRoutes = async (app: FastifyInstance) => {
-  routers.forEach(router => {
-    router(app)
-  })
-  await Docs(app)
-
+// It goes before any route, because they only use the handlers that exist when
+// they are added
+const applyErrorHandlers = (app: FastifyInstance) => {
   // Handling 404 error
   app.setNotFoundHandler((_request, reply) => {
     response({
@@ -20,14 +16,21 @@ const applyRoutes = async (app: FastifyInstance) => {
       status: 404
     })
   })
-  app.setErrorHandler<HttpError>((error, _request, reply) => {
+  app.setErrorHandler<FastifyError>((error, _request, reply) => {
     response({
       error: true,
       message: error.message,
       reply,
-      status: error.status ?? 500
+      status: error.validation ? 422 : (error.statusCode ?? 500)
     })
   })
 }
 
-export { applyRoutes }
+const applyRoutes = async (app: FastifyInstance) => {
+  routers.forEach(router => {
+    router(app)
+  })
+  await Docs(app)
+}
+
+export { applyErrorHandlers, applyRoutes }

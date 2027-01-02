@@ -2,7 +2,7 @@ import type { OpenAPIHono } from '@hono/zod-openapi'
 import z from 'zod'
 
 import { response } from 'network/response'
-import { jsonBody, jsonResponse } from 'network/utils'
+import { jsonBody, jsonResponse, parseJson } from 'network/utils'
 import { userDto, idSchema, storeUserDto } from 'schemas'
 import { UserService } from 'services'
 
@@ -14,7 +14,7 @@ const User = (app: OpenAPIHono, prefix = '/api'): void => {
   app.post(`${prefix}/users`, async c => {
     const {
       args: { lastName, name }
-    } = storeUserDto.parse(await c.req.json())
+    } = storeUserDto.parse(await parseJson(c))
     const us = new UserService()
     const user = await us.store({ lastName, name })
 
@@ -58,7 +58,7 @@ const User = (app: OpenAPIHono, prefix = '/api'): void => {
   app.patch(`${prefix}/user/:id`, async c => {
     const {
       args: { lastName, name }
-    } = storeUserDto.parse(await c.req.json())
+    } = storeUserDto.parse(await parseJson(c))
     const { id } = idSchema.parse({ id: c.req.param('id') })
     const us = new UserService()
     const user = await us.update(id, { lastName, name })
