@@ -62,6 +62,8 @@
   - Use `npm run test:local` if you do not want the automatic restore step.
 - `npm run typecheck:examples` checks the types of the installed examples with their own `typecheck` script. Nothing else does it, because tsx and Vitest remove the types without checking them.
 - Integration DB checks are separate: `npm run test:integration`.
+- Releases are made by the maintainer, from `master`, with `npx np <patch|minor|major>`. It runs the unit tests and `npm version`, whose `version` script updates the CHANGELOG with `commit-and-tag-version` and runs `git add .`. Then it publishes to npm and pushes the tag.
+- The `overrides` of `package.json` only fix advisories of dependencies of `np`. Remove them when `npm audit` is clean without them.
 
 ## Environment and DB assumptions
 - Node.js `^24.11.0 || >=26.0.0` is required (`package.json` engines), the same range as typescript-project-generator. The generated projects use 26 in the Dockerfile, the workflows and `@types/node`.
