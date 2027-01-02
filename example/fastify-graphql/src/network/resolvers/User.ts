@@ -1,15 +1,15 @@
 import 'reflect-metadata'
-import { Arg, Field, InputType, Mutation, Query, Resolver } from 'type-graphql'
+import { Arg, Field, Float, InputType, Mutation, Query, Resolver } from 'type-graphql'
 
 import { User } from 'network/models'
 import { UserService } from 'services'
 
 @InputType()
 class UserInput {
-  @Field()
+  @Field(() => String)
   lastName!: string
 
-  @Field()
+  @Field(() => String)
   name!: string
 
 }
@@ -19,22 +19,22 @@ class UserResolver {
   readonly #userService = new UserService()
 
   @Query(() => User)
-  async getById(@Arg('id') id: number) {
+  async getById(@Arg('id', () => Float) id: number) {
     return this.#userService.getById(id)
   }
 
   @Mutation(() => User)
-  async store(@Arg('user') user: UserInput) {
+  async store(@Arg('user', () => UserInput) user: UserInput) {
     return this.#userService.store(user)
   }
 
   @Mutation(() => User)
-  async update(@Arg('id') id: number, @Arg('user') user: UserInput) {
+  async update(@Arg('id', () => Float) id: number, @Arg('user', () => UserInput) user: UserInput) {
     return this.#userService.update(id, user)
   }
 
   @Mutation(() => String)
-  async deleteById(@Arg('id') id: number) {
+  async deleteById(@Arg('id', () => Float) id: number) {
     return this.#userService.deleteById(id)
   }
 }

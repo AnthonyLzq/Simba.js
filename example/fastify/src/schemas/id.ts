@@ -1,6 +1,6 @@
 import z from 'zod'
 
-const id = z.preprocess(val => Number(val), z.number())
+const id = z.coerce.number()
 
 type Id = z.infer<typeof id>
 

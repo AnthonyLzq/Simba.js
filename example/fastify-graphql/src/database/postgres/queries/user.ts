@@ -1,7 +1,7 @@
-import { User } from '@prisma/client'
 import debug from 'debug'
 
 import { dbConnection } from '../connection'
+import type { User } from '../generated/client'
 import { Id, User as UserSchema, UserDTO } from 'schemas'
 import { Logger } from 'utils'
 

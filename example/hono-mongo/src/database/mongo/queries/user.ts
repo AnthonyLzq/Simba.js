@@ -1,4 +1,4 @@
-import { User } from '@prisma/client'
+import type { User } from '@prisma/client'
 import debug from 'debug'
 
 import { dbConnection } from '../connection'

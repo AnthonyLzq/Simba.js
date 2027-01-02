@@ -127,3 +127,8 @@ typings/
 
 dist
 test/setEnvVars.ts
+
+# Prisma
+src/database/*/generated
+*.db
+*.db-journal
