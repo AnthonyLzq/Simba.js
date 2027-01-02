@@ -63,7 +63,7 @@
 - Integration DB checks are separate: `npm run test:integration`.
 
 ## Environment and DB assumptions
-- Node.js `>=26` is required (`package.json` engines). The generated projects use the same major in the Dockerfile, the workflows and `@types/node`. Only the versions in active support are supported.
+- Node.js `^24.11.0 || >=26.0.0` is required (`package.json` engines), the same range as typescript-project-generator. The generated projects use 26 in the Dockerfile, the workflows and `@types/node`.
 - Root DB scripts and integration tests expect env vars:
   - SQL: `DATABASE_URL`
   - Mongo: `MONGO_URI`
