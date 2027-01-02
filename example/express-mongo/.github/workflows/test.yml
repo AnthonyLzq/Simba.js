@@ -27,6 +27,9 @@ jobs:
       - name: Install Node.js dependencies
         run: pnpm i --frozen-lockfile
 
+      - name: Check types
+        run: pnpm run typecheck
+
       - name: Run test
         run: pnpm run test:ci
         env:

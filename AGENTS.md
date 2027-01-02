@@ -60,6 +60,7 @@
 - Main regression suite for generator outputs: `npm test`.
   - `npm test` runs build + per-example tests and then `git restore .`.
   - Use `npm run test:local` if you do not want the automatic restore step.
+- `npm run typecheck:examples` checks the types of the installed examples with their own `typecheck` script. Nothing else does it, because tsx and Vitest remove the types without checking them.
 - Integration DB checks are separate: `npm run test:integration`.
 
 ## Environment and DB assumptions

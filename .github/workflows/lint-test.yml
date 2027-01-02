@@ -101,6 +101,9 @@ jobs:
           NODE_ENV: ci
           PORT: 1996
 
+      - name: Check types of the APIs
+        run: npm run typecheck:examples
+
       # Not on push, a new advisory must not block an unrelated change
       - name: Audit APIs
         if: ${{ !cancelled() && github.event_name != 'push' }}
@@ -153,6 +156,9 @@ jobs:
           MONGO_URI: mongodb://localhost:27017/simba?directConnection=true
           NODE_ENV: ci
           PORT: 1997
+
+      - name: Check types of the APIs
+        run: npm run typecheck:examples
 
       # Not on push, a new advisory must not block an unrelated change
       - name: Audit APIs

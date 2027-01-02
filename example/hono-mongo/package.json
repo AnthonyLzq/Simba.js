@@ -10,7 +10,8 @@
     "start": "tsx src/index.ts",
     "release": "commit-and-tag-version",
     "test:ci": "vitest run",
-    "test:local": "NODE_ENV=local vitest run"
+    "test:local": "NODE_ENV=local vitest run",
+    "typecheck": "tsc -p tsconfig.base.json --rootDir . --noEmit"
   },
   "author": "AnthonyLzq <sluzquinosa@uni.pe>",
   "license": "MIT",
