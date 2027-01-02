@@ -5,6 +5,7 @@ import debug from 'debug'
 import { ApolloServer, HeaderMap } from '@apollo/server'
 
 import { dbConnection } from 'database'
+import { parseJson } from 'network/utils'
 import { applyRoutes } from './router'
 import { buildSchemas } from './resolvers'
 import type { Log } from 'utils'
@@ -42,7 +43,7 @@ class Server implements Log {
     })
     await this.#apolloServer.start()
     this.#app.post('/graphql', async c => {
-      const body = await c.req.json()
+      const body = await parseJson(c)
       const headers = new HeaderMap()
 
       for (const [key, value] of Object.entries(c.req.header())) {
