@@ -12,6 +12,7 @@
   - `lib/src/functions/api/index.js` — shared entry point, env config, framework dispatch
   - `lib/src/functions/api/express.js` — Express-specific generation (network layer)
   - `lib/src/functions/api/fastify.js` — Fastify-specific generation (network layer)
+  - `lib/src/functions/api/hono.js` — Hono-specific generation (network layer)
   - `lib/src/functions/api/{database,schemas,services,utils}.js` — shared across frameworks
 - Generated app structure follows layered boundaries (network, services, database, schemas, utils), described in `README.md` and implemented in the API generator modules.
 
@@ -19,7 +20,7 @@
 - All templates live under `lib/templates/` and use the `<%- %>` tag (raw/unescaped output).
 - `renderTemplate(templatePath, data)` in `lib/src/utils/renderTemplate.js` resolves paths relative to `lib/templates/`.
 - Generator JS files define a local helper `const t = (path, data) => renderTemplate('api/.../' + path, data)` for concise calls.
-- Biome ignores `.ejs` files via `.biomeignore` and `overrides` in `biome.json`.
+- Biome ignores `.ejs` files via `overrides` in `biome.json`.
 - Template filenames are generic (`entity.ts.ejs`, not `user.ts.ejs`). The generated output filenames are dynamic based on `entityContext`.
 - When forEach loops emit delimited items (especially in JSON), use index-guarded commas: `<%= i < arr.length - 1 ? ',' : '' %>`.
 
@@ -43,17 +44,18 @@
 - Uses the `pluralize` package for automatic pluralisation.
 
 ## Swagger / OpenAPI documentation
-- Both Express and Fastify generate **dynamic OpenAPI specs** from Zod schemas — single source of truth.
+- Express, Fastify and Hono generate **dynamic OpenAPI specs** from Zod schemas — single source of truth.
 - **Express**: Uses `@asteasolutions/zod-to-openapi` with an `OpenAPIRegistry` singleton in `network/utils/`. Each route file imports `registry` and calls `registry.registerPath()` colocated next to each endpoint handler. `docs.ts` generates the spec with `OpenApiGeneratorV31` and serves it via `swagger-ui-express`.
 - **Fastify**: Uses `@fastify/swagger` + `fastify-type-provider-zod` with `jsonSchemaTransform`. Schemas are inferred automatically from route definitions.
-- Both frameworks read `title`, `version`, `description` from `package.json` at runtime — no build-time `projectVersion` threading needed.
+- **Hono**: Uses `OpenAPIHono` from `@hono/zod-openapi`. Each route file calls `registerPath()` on `app.openAPIRegistry` next to each endpoint handler. `docs.ts` exposes the spec with `app.doc()` and serves it with `@hono/swagger-ui`. Its `network/utils/index.ts` has `jsonResponse` and `jsonBody`.
+- All of them read `title`, `version`, `description` from `package.json` at runtime — no build-time `projectVersion` threading needed.
 - Express helpers in `network/utils/index.ts`: `jsonResponse(schema, description)` wraps the Simba standard `{ error, message }` response, `jsonBody(schema)` wraps JSON request bodies, `validatorCompiler(schema, 'body'|'params')` provides request validation middleware.
 - The `routes/` folder contains **only actual routes** (entity, home, docs, index barrel). All helpers live in `network/utils/`.
 
 ## High-value workflows
 - Run CLI locally: `npm run service` or `npm run service:q`.
 - Lint generator source: `npm run lint` (Biome writes fixes), CI mode: `npm run lint:ci`.
-- Rebuild all example outputs: `npm run build` (or targeted `build:express:*` / `build:fastify:*`).
+- Rebuild all example outputs: `npm run build` (or targeted `build:express:*` / `build:fastify:*` / `build:hono:*`).
 - Unit tests (CLI and generator helpers): `npm run test:unit`.
 - Main regression suite for generator outputs: `npm test`.
   - `npm test` runs build + per-example tests and then `git restore .`.
@@ -71,7 +73,7 @@
 - Generator runtime code is CommonJS (`require`, `module.exports`), while generated app code is TypeScript rendered from EJS.
 - Formatting/linting is Biome-based; prefer existing style: single quotes, no semicolons, 2-space indent.
 - Keep changes symmetric across variants; if editing generated behavior, verify impact across:
-  - Express vs Fastify
+  - Express vs Fastify vs Hono
   - REST vs GraphQL
   - Mongo vs SQL databases
 - When changing generated package scripts/dependencies/config, update corresponding generator functions (`packageJson.js`, `biome.js`, `tsconfig.js`, `ghat.js`) rather than editing `example/*` directly.
