@@ -25,7 +25,7 @@
 - When forEach loops emit delimited items (especially in JSON), use index-guarded commas: `<%= i < arr.length - 1 ? ',' : '' %>`.
 
 ## Generated dependencies
-- `lib/src/versions/package.json` is the single source of truth for the versions of the generated projects, and `lib/src/versions/mongo/package.json` overrides the ones that differ with MongoDB. Every package needs an explicit range.
+- `lib/src/versions/package.json` is the single source of truth for the versions of the generated projects, and `lib/src/versions/mongo/package.json` overrides the ones that differ with MongoDB. Every package needs an explicit range, in `dependencies`: GitHub can dismiss alerts of `devDependencies` without a notice.
 - `lib/src/utils/dependencies.js` decides which packages each stack installs. A new package goes in both places.
 - After editing a manifest run `npm run lock:versions`. The lockfiles are not published, Dependabot needs them to group its updates.
 - Dependabot updates both manifests (`.github/dependabot.yml`). The majors that can not be updated yet are ignored there, with the reason.
@@ -63,7 +63,7 @@
 - Integration DB checks are separate: `npm run test:integration`.
 
 ## Environment and DB assumptions
-- Node.js `>=22.12` is required (`package.json` engines).
+- Node.js `>=26` is required (`package.json` engines). The generated projects use the same major in the Dockerfile, the workflows and `@types/node`. Only the versions in active support are supported.
 - Root DB scripts and integration tests expect env vars:
   - SQL: `DATABASE_URL`
   - Mongo: `MONGO_URI`
