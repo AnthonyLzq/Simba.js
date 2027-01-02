@@ -134,21 +134,21 @@
   "license": "MIT",
   "dependencies": {
     "cli-progress": "3.12.0",
-    "ejs": "^4.0.1",
+    "ejs": "^7.0.2",
     "picocolors": "^1.1.1",
     "pluralize": "^8.0.0",
     "prompts": "2.4.2",
-    "yargs": "17.7.2"
+    "yargs": "^18.2.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.4",
+    "@biomejs/biome": "^2.6.12",
     "@types/jest": "30.0.0",
-    "commit-and-tag-version": "^12.6.1",
-    "dotenv": "17.3.1",
-    "jest": "30.2.0",
-    "knex": "3.1.0",
-    "mongodb": "7.1.0",
-    "pg": "8.18.0"
+    "commit-and-tag-version": "^13.6.3",
+    "dotenv": "^18.0.10",
+    "jest": "^30.5.2",
+    "knex": "^3.3.0",
+    "mongodb": "^7.10.1",
+    "pg": "^8.23.1"
   },
   "repository": {
     "type": "git",
@@ -170,7 +170,7 @@
     }
   },
   "engines": {
-    "npm": ">=8.0.0",
-    "node": ">=20.0.0"
+    "npm": ">=10.9.0",
+    "node": ">=22.12.0"
   }
 }

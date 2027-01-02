@@ -25,6 +25,31 @@ jobs:
       - name: Run linter
         run: npm run lint:ci
 
+  test-unit:
+    name: Unit tests on Node ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    needs: run-linters
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [22.x, 24.x, 26.x]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "npm"
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm run test:unit
+
   test-sql:
     name: Tests for Simba APIs with sql
     runs-on: ubuntu-latest
@@ -41,7 +66,7 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
-    needs: run-linters
+    needs: test-unit
 
     steps:
       - name: Checkout

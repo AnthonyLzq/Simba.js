@@ -49,13 +49,14 @@
 - Run CLI locally: `npm run service` or `npm run service:q`.
 - Lint generator source: `npm run lint` (Biome writes fixes), CI mode: `npm run lint:ci`.
 - Rebuild all example outputs: `npm run build` (or targeted `build:express:*` / `build:fastify:*`).
+- Unit tests (CLI and generator helpers): `npm run test:unit`.
 - Main regression suite for generator outputs: `npm test`.
   - `npm test` runs build + per-example tests and then `git restore .`.
   - Use `npm run test:local` if you do not want the automatic restore step.
 - Integration DB checks are separate: `npm run test:integration`.
 
 ## Environment and DB assumptions
-- Node.js `>=20` is required (`package.json` engines).
+- Node.js `>=22.12` is required (`package.json` engines).
 - Root DB scripts and integration tests expect env vars:
   - SQL: `DATABASE_URL`
   - Mongo: `MONGO_URI`
