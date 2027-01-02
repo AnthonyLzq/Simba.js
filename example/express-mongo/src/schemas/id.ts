@@ -1,6 +1,6 @@
 import z from 'zod'
 
-const id = z.string()
+const id = z.string().regex(/^[\da-f]{24}$/i, 'Invalid id')
 
 type Id = z.infer<typeof id>
 
