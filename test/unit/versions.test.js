@@ -38,7 +38,6 @@ describe('versions of the generated projects', () => {
 
     expect(installed).toEqual({
       ...versions.dependencies,
-      ...versions.devDependencies,
       prisma: versions.dependencies['@prisma/client']
     })
   })
@@ -59,17 +58,22 @@ describe('versions of the generated projects', () => {
     expect(new Set(ranges).size).toBe(1)
   })
 
+  // GitHub can dismiss alerts of development dependencies without a notice
+  it.each(Object.entries(MANIFESTS))(
+    'does not declare development dependencies: %s',
+    (_, manifest) => {
+      expect(require(manifest)).not.toHaveProperty('devDependencies')
+    }
+  )
+
   // Dependabot can only group the updates when it knows the current versions
   it.each(Object.entries(MANIFESTS))(
     'has an updated lockfile: %s',
     (_, manifest) => {
-      const { dependencies, devDependencies } = require(manifest)
+      const { dependencies } = require(manifest)
       const { packages } = require(join(dirname(manifest), 'package-lock.json'))
 
-      expect(packages['']).toMatchObject({
-        dependencies,
-        ...(devDependencies ? { devDependencies } : {})
-      })
+      expect(packages['']).toMatchObject({ dependencies })
     }
   )
 

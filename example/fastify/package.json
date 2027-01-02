@@ -32,7 +32,7 @@
     "@biomejs/biome": "^2.6.12",
     "@types/debug": "^4.1.13",
     "@types/http-errors": "^2.0.5",
-    "@types/node": "^24.19.5",
+    "@types/node": "^26.6.12",
     "axios": "^1.23.0",
     "commit-and-tag-version": "^13.6.3",
     "nodemon": "^3.1.15",
