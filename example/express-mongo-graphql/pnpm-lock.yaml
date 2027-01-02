@@ -42,8 +42,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1
       mongodb:
-        specifier: ^7.10.1
-        version: 7.10.1
+        specifier: ^8.0.0
+        version: 8.0.0
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
@@ -978,9 +978,9 @@ packages:
     resolution: {integrity: sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==}
     engines: {node: '>=8'}
 
-  bson@7.4.0:
-    resolution: {integrity: sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==}
-    engines: {node: '>=20.19.0'}
+  bson@8.0.0:
+    resolution: {integrity: sha512-py2/nZGPClGdmb3knnAT5IS3QfEkJ0akwd4cIi+VEcihCmgG4+YMSYoGaFMBQ3Tq6rtk7hiScd3El+p+M4gtOw==}
+    engines: {node: '>=22.24.0'}
 
   bytes@3.1.2:
     resolution: {integrity: sha512-/Nf7TyzTx6S3yRJObOAV7956r8cr2+Oj8AC5dt8wSP3BQAoeX58NoHyCU8P8zGkNXStjTSi6fzO6F0pBdcYbEg==}
@@ -1546,8 +1546,8 @@ packages:
   long@4.0.0:
     resolution: {integrity: sha512-XsP+KhQif4bjX1kbuSiySJFNAehNxgLb6hPRGJ9QsUr8ajHkuXGdrHmFUTUUXhDwVX2R5bY4JNZEwbUiMhV+MA==}
 
-  lru-cache@11.6.8:
-    resolution: {integrity: sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==}
+  lru-cache@11.6.9:
+    resolution: {integrity: sha512-S9Si6keZAP3+JCmr+SK2GnQlSatozVlPCuiZfo5/afBiDKVBfn1f7m5W2VcAk5IgeztzvsfM7Qe8ndF4f5F+jQ==}
     engines: {node: 20 || >=22}
 
   magic-string@1.5.4:
@@ -1591,21 +1591,21 @@ packages:
   minimatch@3.1.5:
     resolution: {integrity: sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==}
 
-  mongodb-connection-string-url@7.0.3:
-    resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
-    engines: {node: '>=20.19.0'}
+  mongodb-connection-string-url@8.0.0:
+    resolution: {integrity: sha512-2YzbpY67lycBnOyCu0mRXgwoHnG3Zdbcj6EhD9H7Ux+CU2lZoxPpfpO9egT5FvYcX3WKy3kVJXWBgtJ9EDPblA==}
+    engines: {node: '>=22.24.0'}
 
-  mongodb@7.10.1:
-    resolution: {integrity: sha512-U6YbQgk4cW3Rj0JfCK/aIqIYeJiQufvj4IsLPrNY4jNyBCbxkSkkiv+Jy5sEY6lx1iWSgKAbr2yS2EL1gTWOPg==}
-    engines: {node: '>=20.19.0'}
+  mongodb@8.0.0:
+    resolution: {integrity: sha512-xE/jH653Jln/7OOcZ70+P213zePeXdlcEDAje1ojLeWb6IAk9NxvSDh0ETcNFf5Gvjzv62J3lMYE6w4Cv81K7g==}
+    engines: {node: '>=22.24.0'}
     peerDependencies:
-      '@aws-sdk/credential-providers': ^3.806.0
-      '@mongodb-js/zstd': ^7.0.0
-      gcp-metadata: ^7.0.1
-      kerberos: ^7.0.0
-      mongodb-client-encryption: ^7.2.0
-      snappy: ^7.3.2
-      socks: ^2.8.6
+      '@aws-sdk/credential-providers': ^3.1105.0
+      '@mongodb-js/zstd': ^8.0.0
+      gcp-metadata: ^9.0.3
+      kerberos: ^8.0.0
+      mongodb-client-encryption: ^8.0.0
+      snappy: ^7.4.3
+      socks: ^2.8.10
     peerDependenciesMeta:
       '@aws-sdk/credential-providers':
         optional: true
@@ -2186,7 +2186,7 @@ snapshots:
       finalhandler: 2.1.1(supports-color@5.5.0)
       graphql: 16.16.0
       loglevel: 1.9.2
-      lru-cache: 11.6.8
+      lru-cache: 11.6.9
       negotiator: 1.1.0
       whatwg-mimetype: 4.0.0
     transitivePeerDependencies:
@@ -2212,7 +2212,7 @@ snapshots:
   '@apollo/utils.keyvaluecache@4.0.0':
     dependencies:
       '@apollo/utils.logger': 3.0.0
-      lru-cache: 11.6.8
+      lru-cache: 11.6.9
 
   '@apollo/utils.logger@3.0.0': {}
 
@@ -2812,7 +2812,7 @@ snapshots:
     dependencies:
       fill-range: 7.1.1
 
-  bson@7.4.0: {}
+  bson@8.0.0: {}
 
   bytes@3.1.2: {}
 
@@ -3399,7 +3399,7 @@ snapshots:
 
   long@4.0.0: {}
 
-  lru-cache@11.6.8: {}
+  lru-cache@11.6.9: {}
 
   magic-string@1.5.4:
     dependencies:
@@ -3434,16 +3434,16 @@ snapshots:
     dependencies:
       brace-expansion: 1.1.22
 
-  mongodb-connection-string-url@7.0.3:
+  mongodb-connection-string-url@8.0.0:
     dependencies:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb@7.10.1:
+  mongodb@8.0.0:
     dependencies:
       '@mongodb-js/saslprep': 1.6.7
-      bson: 7.4.0
-      mongodb-connection-string-url: 7.0.3
+      bson: 8.0.0
+      mongodb-connection-string-url: 8.0.0
 
   ms@2.1.3: {}
 
